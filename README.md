@@ -27,7 +27,7 @@ A Binary Search Tree is a node-based data structure where each node has at most 
 
 1. Clone the repository:
     ```bash
-    git clone https://github.com/yourusername/BinarySearchTree.git
+    git clone https://github.com/RommelMabiniJr/ODIN-PROJECT---Binary-Search-Trees.git
     ```
 2. Navigate to the project directory:
     ```bash
