@@ -44,6 +44,39 @@ export const Tree = (arr) => {
         }
     }
 
+       // My Initial Implementation
+    const insertNode_unbalancer = (value) => {
+        let currNode = root;
+        let isDone = false;
+        
+        if (currNode == null) {
+            root = Node(value)
+        }
+        
+        while(currNode != null & !isDone) {
+            if(value == currNode.data) break; // discontinue when duplicate node value exist
+
+            if(value > currNode.data) {
+                if(currNode.left == null) {
+                    currNode.left = Node(value)
+                    isDone = true
+                }
+                
+                currNode = currNode.left;
+
+            } else if(value < currNode.data) {
+    
+                if(currNode.right == null) {
+                    currNode.right = Node(value)
+                    isDone = true
+                }
+                
+                currNode = currNode.right;
+            
+            } 
+        }
+    }
+
     const _getParentOfSuccessor = (node) => {
         const curr = node;
 
@@ -297,6 +330,7 @@ export const Tree = (arr) => {
     return {
         root,
         insertNode,
+        insertNode_unbalancer,
         levelOrderForEach_iterative,
         levelOrderForEach_recursive,
         inOrderForEach,
