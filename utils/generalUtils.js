@@ -13,14 +13,14 @@ export const prettyPrint = (node, prefix = '', isLeft = true) => {
   }
 };
 
-export const randomArr = (start, end, numOfItems) => {
+export const randomArr = (numOfItems) => {
   if (numOfItems > 100) throw new Error("items must be less than 100");
 
   let arr = [];
 
-  for (let i = 0; i < numOfItems; i++) {
+  for (let i = 0; i < numOfItems - 1; i++) {
     arr.push(
-      Math.floor(Math.random() * (start - end))
+      Math.floor(Math.random() * 100)
     );
   }
 

@@ -3,11 +3,21 @@ import { Node } from "./Node.js";
 export const Tree = (arr) => {
     let root = null;
 
-    const buildTree = (arr) => {
-        arr.forEach(num => {
-            insertNode(num)
-        });
+    
+    const topDownBST = (arr, left, right) => {
+        if(left > right) return null;
 
+        const mid = Math.ceil((left + right) / 2)
+
+        return Node(arr[mid], topDownBST(arr, left, mid - 1), topDownBST(arr, mid + 1, right))
+    }
+
+    const buildTree = (buildTreeArr) => {
+        // sort arr by ascending & remove duplicates
+        buildTreeArr.sort((a, b) => a - b);
+        const uniquelySortedArr = [...new Set(buildTreeArr)];
+
+        root = topDownBST(uniquelySortedArr, 0, uniquelySortedArr.length - 1);
         return root;
     }
 
@@ -32,39 +42,6 @@ export const Tree = (arr) => {
                 currNode = currNode.left;
 
             } else if(value > currNode.data) {
-    
-                if(currNode.right == null) {
-                    currNode.right = Node(value)
-                    isDone = true
-                }
-                
-                currNode = currNode.right;
-            
-            } 
-        }
-    }
-
-       // My Initial Implementation
-    const insertNode_unbalancer = (value) => {
-        let currNode = root;
-        let isDone = false;
-        
-        if (currNode == null) {
-            root = Node(value)
-        }
-        
-        while(currNode != null & !isDone) {
-            if(value == currNode.data) break; // discontinue when duplicate node value exist
-
-            if(value > currNode.data) {
-                if(currNode.left == null) {
-                    currNode.left = Node(value)
-                    isDone = true
-                }
-                
-                currNode = currNode.left;
-
-            } else if(value < currNode.data) {
     
                 if(currNode.right == null) {
                     currNode.right = Node(value)
@@ -209,7 +186,6 @@ export const Tree = (arr) => {
         return levelOrderForEach_recursive(callbackFn, subQueue)
     }
 
-
     const _preOrderForEachRecursive = (callbackFn, node = null) => {
         if(typeof callbackFn !== 'function') throw new Error("Callback function is required!");
         if(node === null) return null;
@@ -295,42 +271,40 @@ export const Tree = (arr) => {
 
         return null;
     }
-
-    const _isTreeBalanced = (left, parent, right) => {
-        if(left?.data > parent.data) return false;
-        if(right?.data < parent.data) return false;
-
-        return true;
-    }
-
-    const _isBalancedRecursive = (node) => {
-        if(node == null) return true;
-        const leftBalanced = _isBalancedRecursive(node.left);
-        const rightBalanced = _isBalancedRecursive(node.right);
-
-        return !!leftBalanced && !!rightBalanced && _isTreeBalanced(node.left, node, node.right);
-    };
+    
 
     const isBalanced = () => {
-        return _isBalancedRecursive(root);
+        const _isBalancedRecursive = (node) => {
+            if(node == null) return 0;
+
+            const left = _isBalancedRecursive(node.left)
+            const right = _isBalancedRecursive(node.right)
+
+            if(left == -1 || right == -1 || Math.abs(left - right) > 1) {
+                return -1
+            }
+
+            return Math.max(left, right) + 1;
+
+        };
+
+        return (_isBalancedRecursive(root) == -1) ? false : true;
     }
 
     const rebalance = () => {
-        const arr = []
-        
-        levelOrderForEach_iterative((node) => {
-            arr.push(node.data);
+        const arrBalanced = [];
+        inOrderForEach((node) => {
+            arrBalanced.push(node.data);
         });
 
-        buildTree(arr);
+        buildTree(arrBalanced);
     }
 
     buildTree(arr);
 
     return {
-        root,
+        get root() { return root },
         insertNode,
-        insertNode_unbalancer,
         levelOrderForEach_iterative,
         levelOrderForEach_recursive,
         inOrderForEach,
