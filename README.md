@@ -31,13 +31,13 @@ A Binary Search Tree is a node-based data structure where each node has at most 
     ```
 2. Navigate to the project directory:
     ```bash
-    cd BinarySearchTree
+    cd "Binary-Search-Tree"
     ```
 3. Follow the instructions in the source files to run and test the BST implementation.
 
 ## Usage
 
-Refer to the code comments and test cases for examples on how to use the Binary Search Tree methods.
+Refer to the code comments and test cases in main.js for examples on how to use the Binary Search Tree methods.
 
 ## Contributing
 
